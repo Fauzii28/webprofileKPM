@@ -25,8 +25,8 @@
 export const MEMBERS = [
   {
     id: 1,
-    name: "Fauzi",
-    role: "Anggota",
+    name: "Fauzii",
+    role: "Ketua",
     division: "Inti",
     angkatan: null,
     photo: null,
@@ -90,8 +90,8 @@ export const MEMBERS = [
   },
   {
     id: 6,
-    name: "Pandu Pangestu Mahran Fauzii",
-    role: "Ketua",
+    name: "Pandu Pangestu Mahran",
+    role: "Anggota",
     division: "Inti",
     angkatan: null,
     photo: null,
