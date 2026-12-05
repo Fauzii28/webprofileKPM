@@ -54,11 +54,11 @@ export default function About() {
           {/* Kolom Kiri: Visi & Misi */}
           <div className="space-y-6">
             <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-              <h3 className="text-xl font-bold text-white mb-3">🎯 Visi</h3>
+              <h3 className="text-xl font-bold text-white mb-3">Visi</h3>
               <p className="text-gray-400 leading-relaxed">{aboutData.vision}</p>
             </div>
             <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-              <h3 className="text-xl font-bold text-white mb-3">🚀 Misi</h3>
+              <h3 className="text-xl font-bold text-white mb-3">Misi</h3>
               <ul className="space-y-2">
                 {aboutData.missions.map((mission, i) => (
                   <li key={i} className="flex gap-3 text-gray-400">
@@ -72,7 +72,7 @@ export default function About() {
 
           {/* Kolom Kanan: Nilai-nilai */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold text-white mb-4">💡 Nilai-nilai Kami</h3>
+            <h3 className="text-xl font-bold text-white mb-4">Nilai-nilai Kami</h3>
             {aboutData.values.map((val, i) => (
               <div key={i} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
                 <span className="text-2xl">{val.icon}</span>
@@ -100,15 +100,6 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </div>
-        )}
-
-        {/* Placeholder jika achievements kosong */}
-        {aboutData.achievements.length === 0 && (
-          <div className="text-center py-12 rounded-2xl border border-dashed border-white/20">
-            <p className="text-gray-600 text-sm">
-              🏆 Pencapaian KPM akan muncul di sini — isi <code className="text-violet-400">aboutData.achievements</code>
-            </p>
           </div>
         )}
 
