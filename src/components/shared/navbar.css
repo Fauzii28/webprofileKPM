@@ -1,0 +1,16 @@
+/* =============================================================
+   📁 src/components/shared/navbar.css
+   =============================================================
+   Tekstur khusus Navbar — dibuat senada dengan Hero (grid
+   blueprint tipis) tanpa mengganggu keterbacaan menu.
+   ============================================================= */
+
+/* ── Grid blueprint tipis, memudar ke bawah ─────────────────── */
+.navbar-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+}
