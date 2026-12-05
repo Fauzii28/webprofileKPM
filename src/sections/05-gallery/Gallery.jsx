@@ -20,16 +20,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { galleryData } from "./galleryData";
 
-// easeInOutCubic: mulai pelan, ngebut di tengah, pelan lagi di akhir
-// → lebih "meluncur" dibanding ease-out yang langsung nyentak di awal.
-const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
-const DEFAULT_DURATION = 950;
+// Easing halus dengan landing lembut supaya perpindahan terasa mulus.
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const DEFAULT_DURATION = 1150;
 const PARALLAX_FACTOR = 0.12; // foto bergerak 12% dari jarak kartu
 const ICON_PARALLAX_FACTOR = 0.22; // emoji placeholder lebih depan lagi
 const SCROLL_PARALLAX_RANGE = 80; // px, pergerakan background saat scroll
-const WHEEL_COOLDOWN = 600; // ms, jeda antar swipe trackpad
+const WHEEL_COOLDOWN = 750; // ms, jeda antar swipe trackpad
 const WHEEL_THRESHOLD = 6; // abaikan noise wheel kecil
-const WRAP_DURATION = 520; // ms, durasi khusus saat sambung loop (tetap lebih cepat)
+const WRAP_DURATION = 1050; // ms, durasi saat sambung loop (mendekati normal agar tidak terasa beda)
 const REDUCED_MOTION =
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -63,6 +62,8 @@ export default function Gallery() {
   const logicalIndex = looping
     ? (((position - 1) % total) + total) % total
     : 0;
+  // Saat tidak looping (0/1 foto), pakai index 0 agar kartu tetap center.
+  const activeSlideIndex = looping ? position : 0;
   // Duplikat di kedua ujung supaya transisi loop tidak mundur jauh.
   const slides = looping
     ? [filtered[total - 1], ...filtered, filtered[0]]
@@ -271,9 +272,9 @@ export default function Gallery() {
     const duration =
       DURATION === 0
         ? 0
-        : Math.round(Math.min(1100, Math.max(650, 950 - velocity * 180)));
+        : Math.round(Math.min(1300, Math.max(820, 1150 - velocity * 180)));
 
-    const threshold = Math.min(80, metrics.step * 0.18);
+    const threshold = Math.min(90, metrics.step * 0.2);
     let target = position;
     if (delta < -threshold) target = position + 1;
     else if (delta > threshold) target = position - 1;
@@ -294,13 +295,14 @@ export default function Gallery() {
     }
   };
 
-  const translate = metrics.offset - position * metrics.step + dragX;
+  const translate = metrics.offset - activeSlideIndex * metrics.step + dragX;
 
   // Paralaks carousel: jarak slide terhadap tengah viewport
   // (slide aktif = 0). Foto bergeser berlawanan arah lebih lambat.
   const parallaxLimit = metrics.width * 0.17;
   const getParallax = (slideIndex, factor = PARALLAX_FACTOR) => {
-    const distanceFromCenter = (slideIndex - position) * metrics.step + dragX;
+    const distanceFromCenter =
+      (slideIndex - activeSlideIndex) * metrics.step + dragX;
     const shift = -distanceFromCenter * factor;
     return Math.max(-parallaxLimit, Math.min(parallaxLimit, shift));
   };
@@ -379,7 +381,9 @@ export default function Gallery() {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerEnd}
               onPointerCancel={onPointerEnd}
-              className="overflow-hidden py-3 cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500/60 rounded-3xl"
+              className={`overflow-hidden py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500/60 rounded-3xl ${
+                looping ? "cursor-grab active:cursor-grabbing" : "cursor-default"
+              }`}
               style={{ touchAction: "pan-y" }}
             >
               <div
@@ -393,78 +397,83 @@ export default function Gallery() {
                       : `transform ${snapDuration}ms ${EASE}`,
                 }}
               >
-                {slides.map((item, i) => (
-                  <div
-                    key={`${item.id}-${i}`}
-                    aria-hidden={i !== position}
-                    className={`shrink-0 w-[85%] sm:w-[60%] lg:w-[45%] transition-[opacity,transform] duration-700 ${
-                      i === position
-                        ? "opacity-100 scale-100"
-                        : "opacity-45 scale-[0.94]"
-                    }`}
-                    style={{
-                      transition: isLoopJumping ? "none" : undefined,
-                      transitionTimingFunction: EASE,
-                    }}
-                  >
-                    {/* ==========================================================
-                        🎨 ZONA DESAIN: Kartu Foto
-                        ========================================================== */}
-                    <div className="relative rounded-3xl overflow-hidden aspect-video shadow-xl">
-                      {item.image ? (
-                        // Foto nyata — path relatif dari public/, mis.:
-                        // "/gallery/workshop/workshop-react-2024.jpg"
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          draggable={false}
-                          className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform"
-                          style={{
-                            transform: `translate3d(${getParallax(i)}px, 0, 0) scale(1.35)`,
-                            transition: parallaxTransition,
-                          }}
-                        />
-                      ) : (
-                        // Placeholder warna jika belum ada foto
-                        <>
-                          <div
-                            className={`absolute -inset-x-[18%] inset-y-0 bg-gradient-to-br ${item.placeholderColor} will-change-transform`}
+                {slides.map((item, i) => {
+                  const isActive = i === activeSlideIndex;
+                  return (
+                    <div
+                      key={`${item.id}-${i}`}
+                      aria-hidden={!isActive}
+                      className={`shrink-0 w-[88%] sm:w-[68%] md:w-[58%] lg:w-[48%] ${
+                        isActive
+                          ? "opacity-100 scale-100"
+                          : "opacity-45 scale-[0.94]"
+                      }`}
+                      style={{
+                        transition:
+                          isDragging || isLoopJumping
+                            ? "none"
+                            : `opacity ${snapDuration}ms ${EASE}, transform ${snapDuration}ms ${EASE}`,
+                      }}
+                    >
+                      {/* ==========================================================
+                          🎨 ZONA DESAIN: Kartu Foto
+                          ========================================================== */}
+                      <div className="relative rounded-3xl overflow-hidden aspect-video shadow-xl ring-1 ring-white/10">
+                        {item.image ? (
+                          // Foto nyata — path relatif dari public/, mis.:
+                          // "/gallery/workshop/workshop-react-2024.jpg"
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            draggable={false}
+                            className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform"
                             style={{
-                              transform: `translate3d(${getParallax(i, 0.08)}px, 0, 0)`,
+                              transform: `translate3d(${getParallax(i)}px, 0, 0) scale(1.35)`,
                               transition: parallaxTransition,
                             }}
                           />
-                          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <span
-                              className="text-5xl opacity-30 will-change-transform"
+                        ) : (
+                          // Placeholder warna jika belum ada foto
+                          <>
+                            <div
+                              className={`absolute -inset-x-[18%] inset-y-0 bg-gradient-to-br ${item.placeholderColor} will-change-transform`}
                               style={{
-                                transform: `translate3d(${getParallax(i, ICON_PARALLAX_FACTOR)}px, 0, 0)`,
+                                transform: `translate3d(${getParallax(i, 0.08)}px, 0, 0)`,
                                 transition: parallaxTransition,
                               }}
-                            >
-                              {item.placeholderIcon}
-                            </span>
-                          </div>
-                        </>
-                      )}
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                              <span
+                                className="text-5xl opacity-30 will-change-transform"
+                                style={{
+                                  transform: `translate3d(${getParallax(i, ICON_PARALLAX_FACTOR)}px, 0, 0)`,
+                                  transition: parallaxTransition,
+                                }}
+                              >
+                                {item.placeholderIcon}
+                              </span>
+                            </div>
+                          </>
+                        )}
 
-                      {/* Overlay hover */}
-                      <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center text-center p-6">
-                        <h3 className="text-white font-bold text-lg mb-1">
-                          {item.title}
-                        </h3>
-                        <p className="text-white/80 text-sm">{item.description}</p>
-                      </div>
+                        {/* Overlay hover */}
+                        <div className="absolute inset-0 bg-black/50 opacity-0 hover:opacity-100 transition-opacity duration-500 flex flex-col items-center justify-center text-center p-6">
+                          <h3 className="text-white font-bold text-lg mb-1">
+                            {item.title}
+                          </h3>
+                          <p className="text-white/80 text-sm">{item.description}</p>
+                        </div>
 
-                      {/* Category badge */}
-                      <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-sm text-white text-xs border border-white/20">
-                          {item.category}
-                        </span>
+                        {/* Category badge */}
+                        <div className="absolute top-4 left-4">
+                          <span className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-sm text-white text-xs border border-white/20">
+                            {item.category}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -515,8 +524,12 @@ export default function Gallery() {
               )}
               <p className="text-gray-500 text-xs">
                 <span className="tabular-nums">{logicalIndex + 1} / {total}</span>
-                <span className="mx-2 text-gray-700">•</span>
-                Tarik, swipe 2 jari trackpad, atau tekan ← →
+                {looping && (
+                  <>
+                    <span className="mx-2 text-gray-700">•</span>
+                    Tarik, swipe 2 jari trackpad, atau tekan ← →
+                  </>
+                )}
               </p>
             </div>
           </div>
