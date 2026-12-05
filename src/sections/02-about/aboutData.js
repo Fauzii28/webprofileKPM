@@ -12,26 +12,46 @@
 export const aboutData = {
   // Judul section
   sectionLabel: "Tentang Kami",
-  sectionTitle: "Siapa itu KPM?",
+  sectionTitle: "Komunitas untuk Belajar dan Berkarya",
 
   // Paragraf penjelasan utama
-  mainDescription: "TODO: Tulis paragraf panjang yang menjelaskan KPM secara mendalam. Siapa kami, apa yang kami lakukan, dan mengapa kami ada.",
+  mainDescription:
+    "Komunitas Pemrograman Mahasiswa (KPM) adalah wadah kolaboratif bagi mahasiswa Universitas Majalengka untuk mengembangkan kemampuan teknologi melalui pembelajaran, pengalaman praktik, dan karya nyata. Sejak 2022, KPM berkomitmen membangun ekosistem yang terbuka bagi anggota dengan berbagai tingkat pengalaman, mulai dari pemula hingga yang siap berkontribusi dalam komunitas dan industri.",
 
   // Visi
-  vision: "TODO: Tulis visi jangka panjang KPM di sini.",
+  vision:
+    "Menjadi komunitas teknologi mahasiswa yang adaptif, kolaboratif, dan berdaya saing untuk menghasilkan talenta digital yang bermanfaat bagi kampus dan masyarakat.",
 
   // Misi (array, bisa lebih dari 1)
   missions: [
-    "TODO: Misi pertama KPM",
-    "TODO: Misi kedua KPM",
-    "TODO: Misi ketiga KPM",
+    "Menyelenggarakan pembelajaran pemrograman dan teknologi yang terarah serta berkelanjutan.",
+    "Mendorong anggota untuk berkolaborasi dalam proyek, penelitian, dan pengembangan produk.",
+    "Mengembangkan kemampuan profesional melalui workshop, kompetisi, komunitas open source, dan pengalaman organisasi.",
+    "Menciptakan lingkungan yang inklusif untuk saling berbagi pengetahuan dan tumbuh bersama.",
   ],
 
   // Nilai-nilai organisasi
   values: [
-    { icon: "💡", title: "TODO: Nilai 1", desc: "TODO: Deskripsi nilai 1" },
-    { icon: "🤝", title: "TODO: Nilai 2", desc: "TODO: Deskripsi nilai 2" },
-    { icon: "🚀", title: "TODO: Nilai 3", desc: "TODO: Deskripsi nilai 3" },
+    {
+      icon: "💡",
+      title: "Belajar Berkelanjutan",
+      desc: "Terbuka terhadap pengetahuan baru dan berani mencoba teknologi maupun tantangan yang belum dikenal.",
+    },
+    {
+      icon: "🤝",
+      title: "Kolaborasi",
+      desc: "Bekerja secara terbuka, saling menghargai, dan tumbuh melalui kontribusi serta peran yang jelas.",
+    },
+    {
+      icon: "🎯",
+      title: "Profesional",
+      desc: "Mengutamakan tanggung jawab, ketepatan waktu, kualitas kerja, dan komunikasi yang konstruktif.",
+    },
+    {
+      icon: "🚀",
+      title: "Karya Nyata",
+      desc: "Mengubah ide dan pembelajaran menjadi solusi yang bermanfaat serta dapat dipertanggungjawabkan.",
+    },
   ],
 
   // Pencapaian / Award (kosongkan array jika belum ada)
