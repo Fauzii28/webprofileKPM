@@ -5,59 +5,96 @@
 // DESKRIPSI: Data konten untuk bagian "Tentang KPM".
 //
 // ✅ TUGAS KALIAN:
-//   1. Isi semua field yang bertanda TODO
+//   1. Sesuaikan teks dengan profil & kegiatan terbaru KPM
 //   2. Tambah/kurangi item di array sesuai kebutuhan
 // =============================================================
 
 export const aboutData = {
   // Judul section
   sectionLabel: "Tentang Kami",
-  sectionTitle: "Komunitas untuk Belajar dan Berkarya",
+  sectionTitle: "Rumah bagi Mahasiswa yang Ingin Bertumbuh di Dunia Teknologi",
 
   // Paragraf penjelasan utama
   mainDescription:
-    "Komunitas Pemrograman Mahasiswa (KPM) adalah wadah kolaboratif bagi mahasiswa Universitas Majalengka untuk mengembangkan kemampuan teknologi melalui pembelajaran, pengalaman praktik, dan karya nyata. Sejak 2022, KPM berkomitmen membangun ekosistem yang terbuka bagi anggota dengan berbagai tingkat pengalaman, mulai dari pemula hingga yang siap berkontribusi dalam komunitas dan industri.",
+    "Komunitas Pemrograman Mahasiswa (KPM) adalah wadah kolaboratif bagi mahasiswa Universitas Majalengka untuk mengasah kemampuan rekayasa perangkat lunak, desain produk, hingga kecerdasan buatan. Sejak 2022, kami membangun ruang belajar yang ramah bagi pemula sekaligus menantang bagi mereka yang siap berkarya dan berkontribusi nyata.",
+
+  // Identitas singkat komunitas (tampil sebagai badge di header section)
+  identityTags: [
+    "Terbuka untuk Semua Jurusan",
+    "Belajar Berbasis Proyek",
+    "Mentoring Sebaya",
+  ],
 
   // Visi
   vision:
-    "Menjadi komunitas teknologi mahasiswa yang adaptif, kolaboratif, dan berdaya saing untuk menghasilkan talenta digital yang bermanfaat bagi kampus dan masyarakat.",
+    "Menjadi komunitas teknologi mahasiswa yang adaptif, kolaboratif, dan berdaya saing dalam melahirkan talenta digital yang berdampak bagi kampus maupun masyarakat.",
 
   // Misi (array, bisa lebih dari 1)
   missions: [
-    "Menyelenggarakan pembelajaran pemrograman dan teknologi yang terarah serta berkelanjutan.",
-    "Mendorong anggota untuk berkolaborasi dalam proyek, penelitian, dan pengembangan produk.",
-    "Mengembangkan kemampuan profesional melalui workshop, kompetisi, komunitas open source, dan pengalaman organisasi.",
-    "Menciptakan lingkungan yang inklusif untuk saling berbagi pengetahuan dan tumbuh bersama.",
+    "Menyelenggarakan sesi belajar pemrograman dan teknologi yang terstruktur, praktis, dan berkelanjutan.",
+    "Mendorong anggota membangun portofolio melalui proyek kolaboratif, riset terapan, dan kontribusi open source.",
+    "Membekali anggota dengan kesiapan karier dan kompetisi lewat workshop, hackathon, dan code review rutin.",
+    "Merawat budaya berbagi pengetahuan yang inklusif agar setiap anggota nyaman bertanya, mencoba, dan berkembang.",
   ],
 
   // Nilai-nilai organisasi
+  // `iconKey` dipakai untuk memilih ikon vektor di About.jsx
   values: [
     {
+      iconKey: "curiosity",
       icon: "💡",
       title: "Belajar Berkelanjutan",
-      desc: "Terbuka terhadap pengetahuan baru dan berani mencoba teknologi maupun tantangan yang belum dikenal.",
+      desc: "Peka terhadap perkembangan teknologi dan selalu terbuka mengeksplorasi hal baru dari dasar.",
     },
     {
+      iconKey: "collaboration",
       icon: "🤝",
-      title: "Kolaborasi",
-      desc: "Bekerja secara terbuka, saling menghargai, dan tumbuh melalui kontribusi serta peran yang jelas.",
+      title: "Kolaborasi Terbuka",
+      desc: "Tumbuh lewat kerja tim, diskusi sehat, dan saling dukung antaranggota lintas angkatan.",
     },
     {
+      iconKey: "craft",
       icon: "🎯",
-      title: "Profesional",
-      desc: "Mengutamakan tanggung jawab, ketepatan waktu, kualitas kerja, dan komunikasi yang konstruktif.",
+      title: "Etos & Kualitas Karya",
+      desc: "Mengutamakan kode yang rapi, tanggung jawab bersama, dan komunikasi yang konstruktif.",
     },
     {
+      iconKey: "impact",
       icon: "🚀",
-      title: "Karya Nyata",
-      desc: "Mengubah ide dan pembelajaran menjadi solusi yang bermanfaat serta dapat dipertanggungjawabkan.",
+      title: "Berdampak Nyata",
+      desc: "Mengubah ide di kelas dan diskusi menjadi produk digital yang berguna bagi sekitar.",
     },
   ],
 
-  // Pencapaian / Award (kosongkan array jika belum ada)
+  // Pilar aktivitas komunitas (ringkasan ekosistem belajar di KPM)
+  pillars: [
+    {
+      step: "01",
+      title: "Kelas & Study Jam",
+      desc: "Pertemuan rutin membahas fundamental hingga framework modern secara praktik langsung.",
+    },
+    {
+      step: "02",
+      title: "Proyek Tim Nyata",
+      desc: "Mengerjakan aplikasi bersama dengan alur kerja Git, issue tracking, dan code review.",
+    },
+    {
+      step: "03",
+      title: "Peer Mentoring",
+      desc: "Pendampingan dari pengurus dan kakak tingkat tanpa rasa sungkan untuk pemula.",
+    },
+    {
+      step: "04",
+      title: "Kompetisi & Event",
+      desc: "Berpartisipasi dalam hackathon, lomba IT nasional, serta berbagi lewat tech talk.",
+    },
+  ],
+
+  // Pencapaian / Award (isi array jika sudah siap dipublikasikan)
   achievements: [
     // Contoh format:
     // {
+    //   id: 1,
     //   icon: "🥇",
     //   title: "Nama Award",
     //   event: "Nama Event",
