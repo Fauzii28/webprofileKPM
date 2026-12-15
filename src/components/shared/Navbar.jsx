@@ -105,18 +105,19 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between gap-6">
 
           {/* ── Logo ──────────────────────────────────────────── */}
-          {/* TODO (gatekeeper): Ganti logo KPM di sini */}
           <a
             href="#hero"
             onClick={closeMenu}
             className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60"
             aria-label={`${siteConfig.fullName} — kembali ke beranda`}
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-white/20 via-white/5 to-cyan-400/25 p-px transition-transform duration-300 group-hover:-translate-y-0.5">
-              <span className="grid h-full w-full place-items-center rounded-[11px] bg-[#0a0a11] font-mono text-[11px] font-bold tracking-[0.08em] text-white">
-                {siteConfig.name}
-              </span>
-            </span>
+            <img
+              src="/favicon.png"
+              alt={`Logo ${siteConfig.name}`}
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20 transition-transform duration-300 group-hover:-translate-y-0.5"
+            />
             <span className="hidden text-[13px] font-semibold tracking-tight text-white lg:block">
               {siteConfig.fullName}
             </span>

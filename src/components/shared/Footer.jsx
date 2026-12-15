@@ -46,9 +46,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center font-bold text-white">
-                {siteConfig.name}
-              </div>
+              <img
+                src="/favicon.png"
+                alt={`Logo ${siteConfig.name}`}
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full object-cover ring-1 ring-white/20"
+              />
               <div>
                 <div className="font-bold text-white text-sm">
                   {siteConfig.name}
