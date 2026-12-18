@@ -42,5 +42,15 @@ export const galleryData = {
       placeholderColor: "from-violet-600 to-cyan-500",
       placeholderIcon: "🎉",
     },
+    {
+      id: 3,
+      title: "Sharingan KPM — Sharing & Praktik",
+      category: "Workshop",
+      description:
+        "Sesi berbagi pengetahuan dan praktik pemrograman bersama anggota KPM di Universitas Majalengka.",
+      image: "/gallery/SharinganKPM.png",
+      placeholderColor: "from-cyan-600 to-blue-500",
+      placeholderIcon: "💻",
+    },
   ],
 };
