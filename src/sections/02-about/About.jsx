@@ -109,29 +109,10 @@ export default function About() {
           </div>
         </div>
 
-        {/* Layout Utama: Visi & Misi + Nilai Komunitas */}
+        {/* Layout Utama: Misi + Nilai Komunitas */}
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Kolom Kiri: Visi & Misi */}
+          {/* Kolom Kiri: Misi */}
           <div className="flex flex-col gap-6 lg:col-span-6">
-            {/* Visi */}
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gray-950/45 p-7">
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent"
-              />
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-violet-400">
-                  Visi Komunitas
-                </span>
-                <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-gray-400">
-                  ARAH KPM
-                </span>
-              </div>
-              <p className="text-base font-medium leading-relaxed text-gray-100 sm:text-lg">
-                “{aboutData.vision}”
-              </p>
-            </div>
-
             {/* Misi */}
             <div className="flex-1 rounded-3xl border border-white/10 bg-gray-950/45 p-7">
               <div className="mb-5 flex items-center justify-between gap-3">
