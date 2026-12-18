@@ -25,10 +25,6 @@ export const aboutData = {
     "Mentoring Sebaya",
   ],
 
-  // Visi
-  vision:
-    "Menjadi komunitas teknologi mahasiswa yang adaptif, kolaboratif, dan berdaya saing dalam melahirkan talenta digital yang berdampak bagi kampus maupun masyarakat.",
-
   // Misi (array, bisa lebih dari 1)
   missions: [
     "Menyelenggarakan sesi belajar pemrograman dan teknologi yang terstruktur, praktis, dan berkelanjutan.",
